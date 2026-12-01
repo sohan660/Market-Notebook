@@ -38,6 +38,10 @@ const checkNoErrors=label=>{
 try{
   await visit('');
   assert.equal(await page.locator('.home-update-card').count(),3);
+  assert.equal(await page.locator('main > section').count(),7);
+  assert.equal(await page.locator('.site-links a').count(),6);
+  assert.equal(await page.locator('.home-lab-promo').count(),0);
+  assert.equal(await page.locator('.home-glossary-cta').count(),0);
   assert.equal(await page.locator('.home-feedback').count(),0);
   assert.ok((await page.locator('.home-release-stamp').textContent()).includes('Updated project'));
   assert.equal(await page.locator('.mobile-menu-toggle').isVisible(),true);
@@ -136,6 +140,10 @@ try{
   await visit('');
   assert.equal(await page.locator('.mobile-menu-toggle').isVisible(),false);
   assert.equal(await page.locator('.site-links').isVisible(),true);
+  assert.equal(await page.locator('.site-footer-links a').count(),3);
+  await visit('investors.html');
+  assert.equal(await page.locator('.site-breadcrumb [aria-current="page"]').count(),1);
+  await visit('');
   checkNoErrors('seven pages at mobile widths and desktop navigation');
 
   await fs.mkdir(path.join(root,'screenshots'),{recursive:true});

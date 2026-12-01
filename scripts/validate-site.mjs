@@ -31,9 +31,14 @@ for(const file of pages){
   const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size,file+': duplicate IDs');
   assert.equal((html.match(/aria-current="page"/g)||[]).length,1,file+': exactly one active nav link needed');
-  for(const pattern of ['href="site.css"','href="enhancements.css"','href="refresh.css"','src="nav.js"','class="mobile-menu-toggle"','id="site-links"','property="og:image"','name="twitter:card"','href="watchlist.html"','href="glossary.html"','Investor Principles</a>'])
+  for(const pattern of ['href="theme.css"','src="nav.js"','class="mobile-menu-toggle"','id="site-links"','class="site-footer-links"','property="og:image"','name="twitter:card"','href="watchlist.html"','href="glossary.html"','Investor Principles</a>'])
     assert.ok(html.includes(pattern),file+': missing '+pattern);
   assert.ok(!html.includes('data-status.js')&&!html.includes('investor-data.js'),file+': obsolete live-maintenance script linked');
+  for(const stale of ['href="site.css"','href="features.css"','href="enhancements.css"','href="refresh.css"'])
+    assert.ok(!html.includes(stale),file+': obsolete stylesheet linked '+stale);
+  const topNav=html.match(/<div class="site-links"[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(topNav,file+': missing main links');
+  assert.equal((topNav[1].match(/<a\b/g)||[]).length,6,file+': keep main navigation to six destinations');
   for(const m of markup.matchAll(/<(?:a|link|script|img)\b[^>]*?\b(?:href|src)="([^"]+)"/g)){
     const url=m[1];if(/^(https?:|data:|mailto:)/.test(url))continue;
     const [path,hash]=url.split('#');
@@ -69,8 +74,18 @@ assert.ok(about.includes('class="about-timeline"')&&about.includes('aria-label="
 assert.ok(about.includes('SUMMER INTERNSHIP · 2025')&&about.includes('During my summer internship'),'LaGuardia experience must be clearly labeled as a summer internship');
 assert.ok(about.includes('LaGuardia Community College, Business Services.')&&about.includes('Franklin &amp; Marshall College.'),'Timeline entries missing');
 assert.ok(!about.includes('about-background-card'),'Old education/internship cards should be removed');
-const polish=await read('refresh.css');
+const polish=await read('theme.css');
 assert.ok(polish.includes('.home-update-grid')&&polish.includes('.about-build-grid')&&polish.includes('.about-timeline-entry::before'),'Refined homepage and timeline styling missing');
+assert.ok(polish.includes('.site-footer-links'),'Secondary links must be in the footer');
+assert.ok(!home.includes('home-lab-promo')&&!home.includes('home-glossary-cta'),'Homepage should not duplicate Research Lab and Glossary promotions');
+assert.equal((home.match(/<section\b/g)||[]).length,7,'Homepage should contain seven focused sections');
+assert.ok(investors.includes('class="site-breadcrumb"')&&investors.includes('aria-current="page"'),'Investor Principles breadcrumb missing');
+const robots=await read('robots.txt');
+assert.ok(robots.includes('Sitemap: https://sohan660.github.io/Market-Notebook/sitemap.xml'),'Robots sitemap missing');
+const card=await read('assets/social-card.html');
+assert.ok(card.includes('Learn investing')&&card.includes('1200px')&&card.includes('Market Notebook'),'Social preview source missing');
+const renderer=await read('scripts/render-social-card.mjs');
+assert.ok(renderer.includes('chromium.launch')&&renderer.includes('social-preview.png'),'Social preview renderer missing');
 assert.ok(!investors.includes('13F')&&!investors.includes('MARKET_HOLDINGS'),'Investor Principles must remain evergreen');
 const sitemap=await read('sitemap.xml');
 assert.equal((sitemap.match(/<url>/g)||[]).length,pages.length,'Sitemap page count mismatch');
@@ -82,4 +97,4 @@ const png=await fs.readFile(new URL('social-preview.png',root));
 assert.equal(png.subarray(1,4).toString(),'PNG');
 assert.equal(png.readUInt32BE(16),1200);
 assert.equal(png.readUInt32BE(20),630);
-console.log('PASS: seven pages, historical data, glossary, quiz, checklist, CSV import, JS syntax, social image, sitemap and '+links+' internal links/assets.');
+console.log('PASS: seven pages, six-link nav, simplified homepage, consolidated theme, historical data, core tools, preview, robots and '+links+' internal links/assets.');

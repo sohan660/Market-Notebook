@@ -22,7 +22,7 @@ This version keeps Market Notebook small and personal, with a more readable home
 
 The **About** page now explains the project goals, HTML/CSS/JavaScript choices, historical research, and GitHub Pages testing process. Visitors can contact the student creator through LinkedIn. There is no website-change suggestion form, data-collection form, or visitor-tracking script.
 
-The homepage now has clearer Open Graph sharing copy for previews on LinkedIn and other platforms. The existing social card image is still `social-preview.png`.
+The homepage now has clearer Open Graph sharing copy for previews on LinkedIn and other platforms. The 1200 × 630 social card is designed in `assets/social-card.html`, rendered by `scripts/render-social-card.mjs`, and published as `social-preview.png` when the social-card source changes.
 
 ### LinkedIn-ready screenshots
 
@@ -34,6 +34,18 @@ On every successful GitHub Actions browser test, the `market-notebook-preview` a
 - `market-notebook-about.png` — the student project story.
 
 Open the latest successful **Validate website** workflow under GitHub Actions, download the `market-notebook-preview` artifact ZIP, and choose the images you want to use in a social post. These screenshots show the website and are not endorsements or performance claims.
+
+## Easier navigation and search visibility
+
+The homepage highlights the quiz, glossary and beginner courses once instead of repeating extra promotional panels. The six primary menu links focus on Home, Investing 101, Research Lab, Watchlist, Glossary and About; Investor Principles and the LinkedIn profile remain available in the footer.
+
+The site has a `robots.txt` and `sitemap.xml` so search engines can discover its public pages. For Google Search Console, you still need to sign in and submit the sitemap through your own Google account.
+
+**GitHub repository About section (one optional manual step):**
+- Description: `Student-built investing guide with interactive lessons, a glossary, quiz and research tools.`
+- Topics: `investing`, `financial-literacy`, `beginner-investing`, `javascript`, `github-pages`, `student-project`
+
+The GitHub connection used here can edit repository files, but does not have an action to update repository descriptions or topics directly.
 
 ## Built to stay useful without frequent updates
 
@@ -50,7 +62,8 @@ Quiz result sharing copies a short score-and-link message; it **does not publish
 | File | Purpose |
 | --- | --- |
 | index.html, start.html, investors.html, research.html, watchlist.html, glossary.html, about.html | Public pages |
-| styles.css, site.css, features.css, research.css, enhancements.css, refresh.css | Visual styles |
+| styles.css, research.css | Page-specific foundation styles |
+| theme.css | Shared navigation, components, responsive refinements and the cream/green student-made design |
 | script.js | Fixed historic charts and calculators |
 | nav.js | Accessible mobile navigation |
 | quiz.js | Question bank, scoring, feedback and score sharing |
